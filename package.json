@@ -1,0 +1,35 @@
+{
+  "name": "siki-site-4chan",
+  "version": "1.0.0",
+  "description": "Siki site plugin for 4chan (boards.4chan.org)",
+  "private": true,
+  "main": "dist/index.js",
+  "license": "MIT",
+  "siki": {
+    "type": "site",
+    "id": "4chan",
+    "apiVersion": 1,
+    "title": "4chan",
+    "description": "4chan の板とスレッドを閲覧する",
+    "domains": [
+      "4chan.org",
+      "4channel.org"
+    ],
+    "homepage": "https://www.4chan.org/",
+    "repository": "https://github.com/romtenma/siki-site-4chan"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --format=cjs --target=node20 --outfile=dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "validate": "npm run build && siki-site validate",
+    "pack": "npm run build && siki-site pack"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "esbuild": "^0.28.2",
+    "siki-site-plugin-sdk": "file:./tools/siki-site-plugin-sdk",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

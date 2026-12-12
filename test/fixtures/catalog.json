@@ -1,0 +1,52 @@
+[
+ {
+  "page": 1,
+  "threads": [
+   {
+    "no": 105076684,
+    "sticky": 1,
+    "closed": 1,
+    "now": "04/25/25(Fri)16:24:10",
+    "name": "Anonymous",
+    "sub": "The /g/ Wiki",
+    "com": "Read the <b>rules</b> &amp; the wiki.<br>https://wiki.example",
+    "filename": "wiki",
+    "ext": ".png",
+    "tim": 1745612650000001,
+    "time": 1745612650,
+    "resto": 0,
+    "replies": 0,
+    "last_modified": 1745612650
+   },
+   {
+    "no": 110575292,
+    "now": "12/11/26(Fri)14:51:46",
+    "name": "Anonymous",
+    "sub": "/lmg/ - Local Models General",
+    "com": "A general for local models.",
+    "filename": "x",
+    "ext": ".jpg",
+    "tim": 1797018706123456,
+    "time": 1797018706,
+    "resto": 0,
+    "replies": 457,
+    "last_modified": 1797060279
+   }
+  ]
+ },
+ {
+  "page": 2,
+  "threads": [
+   {
+    "no": 110580001,
+    "now": "12/12/26(Sat)01:00:00",
+    "name": "Kirk",
+    "com": "No subject here, only a long comment that goes on and on beyond the sixty characters of the title",
+    "time": 1797058800,
+    "resto": 0,
+    "replies": 3,
+    "last_modified": 1797059000
+   }
+  ]
+ }
+]
