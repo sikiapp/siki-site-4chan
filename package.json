@@ -16,7 +16,7 @@
       "4channel.org"
     ],
     "homepage": "https://www.4chan.org/",
-    "repository": "https://github.com/romtenma/siki-site-4chan"
+    "repository": "https://github.com/sikiapp/siki-site-4chan"
   },
   "scripts": {
     "build": "esbuild src/index.ts --bundle --platform=node --format=cjs --target=node20 --outfile=dist/index.js",
