@@ -123,3 +123,30 @@ test('no change, a pruned thread and an archived thread', async () => {
   assert.equal(page.archived, true)
   assert.equal(page.title, 'old')
 })
+
+test('getBoards groups boards from boards.json into Worksafe and NSFW categories', async () => {
+  const payload = JSON.stringify({
+    boards: [
+      { board: 'a', title: 'Anime &amp; Manga', ws_board: 1 },
+      { board: 'g', title: 'Technology', ws_board: 1 },
+      { board: 'b', title: 'Random', ws_board: 0 },
+      { board: 'pass', title: 'Pass', ws_board: 1 },
+    ],
+  })
+  const c = createTestContext({ routes: { [`${API}/boards.json`]: payload } })
+  assert.deepEqual(await plugin.getBoards!(c), [
+    {
+      category: 'Worksafe',
+      boards: [
+        { title: '/a/ - Anime & Manga', url: plugin.buildUrl({ type: 'board', host: 'boards.4chan.org', board: 'a' }) },
+        { title: '/g/ - Technology', url: plugin.buildUrl({ type: 'board', host: 'boards.4chan.org', board: 'g' }) },
+      ],
+    },
+    {
+      category: 'NSFW',
+      boards: [
+        { title: '/b/ - Random', url: plugin.buildUrl({ type: 'board', host: 'boards.4chan.org', board: 'b' }) },
+      ],
+    },
+  ])
+})
