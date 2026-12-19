@@ -12,7 +12,7 @@
 // Only types and the numbering helper come from the SDK, so the bundle holds this file's
 // code and that one small module.
 import { numberPosts } from '@romtenma/siki-site-plugin-sdk/numbering'
-import type { BoardInfo, BoardRef, Post, SiteContext, SitePlugin, SiteRef, ThreadFetchOptions, ThreadPage, ThreadRef, ThreadRow } from '@romtenma/siki-site-plugin-sdk'
+import type { BoardInfo, BoardMenuCategory, BoardMenuEntry, BoardRef, Post, SiteContext, SitePlugin, SiteRef, ThreadFetchOptions, ThreadPage, ThreadRef, ThreadRow } from '@romtenma/siki-site-plugin-sdk'
 
 const HOST = 'boards.4chan.org'
 const ORIGIN = `https://${HOST}`
@@ -44,9 +44,29 @@ type ApiPost = {
   closed?: number
   archived?: number
 }
+type ApiBoard = { board: string, title: string, ws_board?: number }
 type CatalogPage = { page: number, threads: ApiPost[] }
 
 export const boardUrl = (board: string) => `${ORIGIN}/${board}/`
+
+/** Turns 4chan's boards.json list into BBSMenu categories (Worksafe / NSFW). */
+export function toBoardMenu(boards: ApiBoard[]): BoardMenuCategory[] {
+  const worksafe: BoardMenuEntry[] = []
+  const nsfw: BoardMenuEntry[] = []
+  const seen = new Set<string>()
+  for (const b of boards) {
+    if (!b?.board || NOT_BOARDS.has(b.board) || seen.has(b.board)) continue
+    seen.add(b.board)
+    const title = b.title ? `/${b.board}/ - ${decodeEntities(b.title).trim()}` : `/${b.board}/`
+    const entry: BoardMenuEntry = { title, url: boardUrl(b.board) }
+    if (b.ws_board === 0) nsfw.push(entry)
+    else worksafe.push(entry)
+  }
+  const categories: BoardMenuCategory[] = []
+  if (worksafe.length) categories.push({ category: 'Worksafe', boards: worksafe })
+  if (nsfw.length) categories.push({ category: 'NSFW', boards: nsfw })
+  return categories
+}
 export const threadUrl = (board: string, threadkey: string) => `${ORIGIN}/${board}/thread/${threadkey}`
 
 const NAMED: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
@@ -191,8 +211,13 @@ const plugin: SitePlugin = {
     return ref.postId && ref.postId !== ref.threadkey ? `${url}#p${ref.postId}` : url
   },
 
+  async getBoards(ctx: SiteContext): Promise<BoardMenuCategory[]> {
+    const { boards } = await getJson<{ boards?: ApiBoard[] }>(ctx, `${API}/boards.json`)
+    return toBoardMenu(Array.isArray(boards) ? boards : [])
+  },
+
   async getBoardInfo(ref: BoardRef, ctx: SiteContext): Promise<BoardInfo> {
-    const { boards } = await getJson<{ boards: { board: string, title: string }[] }>(ctx, `${API}/boards.json`)
+    const { boards } = await getJson<{ boards: ApiBoard[] }>(ctx, `${API}/boards.json`)
     const title = boards?.find(b => b.board === ref.board)?.title
     return { title: title ? decodeEntities(title) : `/${ref.board}/`, noname: 'Anonymous' }
   },
